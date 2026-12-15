@@ -21,6 +21,7 @@ test/vagrant-spec/.vagrant/
 
 # Node stuff
 node_modules
+/build
 yarn.lock
 package-lock.json
 

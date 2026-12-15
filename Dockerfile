@@ -1,5 +1,8 @@
 # First-stage frontend minify.
-FROM node:12-alpine as minify
+FROM node:22-alpine AS minify
+
+# bower fetches packages with git.
+RUN apk --no-cache add git
 
 # Create app directory.
 RUN mkdir -p /var/www/html
@@ -9,8 +12,11 @@ COPY . /var/www/html/
 # node install.
 RUN npm install --quiet
 
-# npm minify.
-RUN npm run minify
+# frontend libraries into assets/libraries.
+RUN npx bower install --allow-root --config.interactive=false
+
+# minify into build/assets, then replace the sources with the minified files.
+RUN npm run minify && cp -a build/assets/. assets/ && rm -rf build
 
 # Second-stage PHP buid container.
 FROM alpine:3.22

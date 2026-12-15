@@ -12,8 +12,9 @@ Puko Framework is Fullstack HMVC PHP Framework for quick Web/API/Console Applica
 
 ## Requirement
 
-* PHP >= 7.0
-* Node.js >= 14
+* PHP >= 8.0 (8.0 up to 8.5)
+* Composer 2
+* Node.js >= 18 and npm
 
 ## Feature
 
@@ -35,11 +36,20 @@ Enter this cli commands:
 composer create-project velliz/puko <appname>
 ```
 
+Install the frontend tools (gulp, bower) and the frontend libraries (jQuery and Bootstrap into `assets/libraries`):
+
 ```bash
-bower install
+npm install
+npx bower install
 ```
 
-> *get frontend lib via bower is optional
+> bower is installed by `npm install`, so `npx bower install` works without a global bower. With bower installed globally, `bower install` does the same.
+
+Minify css, javascript and html into `build/assets` (optional, the Docker image does this on build):
+
+```bash
+npm run minify
+```
 
 Start a build-in development server in http://localhost:4000
 
