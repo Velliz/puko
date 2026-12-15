@@ -6,8 +6,7 @@ use Memcached;
 use pukoframework\config\Config;
 
 /**
- * Class CacheRequest
- * @package plugins
+ * Class CacheRequest.
  *
  * $data = CacheRequest::Key('stuff')->Get();
  * $data = CacheRequest::Key('stuff')->Set($data, $expired);   //$expired in seconds, default CACHE_EXPIRED
@@ -50,14 +49,15 @@ class CacheRequest
 
     /**
      * CacheRequest constructor.
+     *
      * @param $key
      */
     protected function __construct($key)
     {
         $config = Config::Data('app')['cache'] ?? [];
 
-        $this->key = (string)$key;
-        $this->expired = (int)($config['expired'] ?? 100);
+        $this->key = (string) $key;
+        $this->expired = (int) ($config['expired'] ?? 100);
         $this->active = filter_var($config['active'] ?? false, FILTER_VALIDATE_BOOLEAN)
             && extension_loaded('memcached');
 
@@ -66,7 +66,7 @@ class CacheRequest
                 self::$connection = new Memcached();
                 self::$connection->addServer(
                     $config['host'] ?? '127.0.0.1',
-                    (int)($config['port'] ?? 11211)
+                    (int) ($config['port'] ?? 11211)
                 );
             }
             $this->memcached = self::$connection;
@@ -75,6 +75,7 @@ class CacheRequest
 
     /**
      * @param $key
+     *
      * @return CacheRequest
      */
     public static function Key($key)
@@ -83,8 +84,9 @@ class CacheRequest
     }
 
     /**
-     * @param $data
+     * @param          $data
      * @param int|null $expired seconds, null for the configured default
+     *
      * @return mixed the stored data, false when not cached
      */
     public function Set($data, $expired = null)
@@ -92,10 +94,11 @@ class CacheRequest
         if (!$this->active) {
             return false;
         }
-        $expired = $expired === null ? $this->expired : (int)$expired;
+        $expired = $expired === null ? $this->expired : (int) $expired;
         if (!$this->memcached->set($this->key, $data, $expired)) {
             return false;
         }
+
         return $data;
     }
 
@@ -107,6 +110,7 @@ class CacheRequest
         if (!$this->active) {
             return false;
         }
+
         return $this->memcached->get($this->key);
     }
 
@@ -118,6 +122,7 @@ class CacheRequest
         if (!$this->active) {
             return false;
         }
+
         return $this->memcached->delete($this->key);
     }
 
@@ -136,5 +141,4 @@ class CacheRequest
     {
         return $this->memcached;
     }
-
 }

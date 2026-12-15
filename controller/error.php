@@ -10,6 +10,8 @@ use pukoframework\middleware\View;
 class error extends View
 {
     /**
+     * Display an HTTP error.
+     *
      * #Value title Display HTTP Error
      */
     public function display()
@@ -17,6 +19,8 @@ class error extends View
     }
 
     /**
+     * Page not found.
+     *
      * #Value title Page Not Found
      */
     public function notfound()
@@ -24,6 +28,8 @@ class error extends View
     }
 
     /**
+     * Website under maintenance.
+     *
      * #Value title Website Under Maintenance
      */
     public function maintenance()

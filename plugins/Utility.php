@@ -2,14 +2,11 @@
 
 namespace plugins;
 
-use DateTime;
-
 /**
  * Trait Utility.
  */
 trait Utility
 {
-
     /**
      * @param $raw_password
      *
@@ -30,5 +27,4 @@ trait Utility
     {
         return password_verify($raw_password, $hash);
     }
-
 }

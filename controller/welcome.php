@@ -6,13 +6,17 @@ use plugins\elements\pukocms\pukocms;
 use pukoframework\middleware\View;
 
 /**
+ * Welcome page.
+ *
  * #Master master.html
- * #Value title Hello World.
+ * #Value title Hello World
  */
 class welcome extends View
 {
     /**
-     * #Value title Welcome.
+     * Home page, or the PukoCMS client when CMS_MODE is on.
+     *
+     * #Value title Welcome
      */
     public function welcome()
     {

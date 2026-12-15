@@ -15,6 +15,6 @@
  */
 return [
     'provider' => 'bearer', //session, cookies, bearer or a provider class name
-    'auth' => \plugins\auth\UserAuth::class, //auth class in plugins/auth implementing \pukoframework\auth\Auth
-    'key' => 'permissions', //key in the login data that holds the user's permissions
+    'auth'     => \plugins\auth\UserAuth::class, //auth class in plugins/auth implementing \pukoframework\auth\Auth
+    'key'      => 'permissions', //key in the login data that holds the user's permissions
 ];

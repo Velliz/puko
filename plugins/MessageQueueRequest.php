@@ -8,8 +8,7 @@ use PhpAmqpLib\Message\AMQPMessage;
 use pukoframework\config\Config;
 
 /**
- * Class MessageQueueRequest
- * @package plugins
+ * Class MessageQueueRequest.
  *
  * Example publish:
  * $data = MessageQueueRequest::Topics('stuff')->Publish($payload);
@@ -19,7 +18,6 @@ use pukoframework\config\Config;
  */
 class MessageQueueRequest
 {
-
     /**
      * @var null|object
      */
@@ -42,6 +40,7 @@ class MessageQueueRequest
 
     /**
      * MessageQueueRequest constructor.
+     *
      * @param $topics
      */
     protected function __construct($topics)
@@ -57,8 +56,10 @@ class MessageQueueRequest
 
     /**
      * @param $topics
-     * @return MessageQueueRequest
+     *
      * @throws Exception
+     *
+     * @return MessageQueueRequest
      */
     public static function Topics($topics)
     {
@@ -67,13 +68,16 @@ class MessageQueueRequest
 
     /**
      * @param $payload
+     *
      * @return bool
      */
     public function Publish($payload)
     {
         $this->payload = json_encode($payload);
-        $messages = new AMQPMessage($this->payload, [
-                'delivery_mode' => AMQPMessage::DELIVERY_MODE_PERSISTENT
+        $messages = new AMQPMessage(
+            $this->payload,
+            [
+                'delivery_mode' => AMQPMessage::DELIVERY_MODE_PERSISTENT,
             ]
         );
         $this->channel->basic_publish($messages, '', $this->topics);
@@ -90,8 +94,10 @@ class MessageQueueRequest
 
     /**
      * @param $callbacks
-     * @return bool
+     *
      * @throws \ErrorException
+     *
+     * @return bool
      */
     public function Consume($callbacks)
     {
@@ -119,5 +125,4 @@ class MessageQueueRequest
 
         return true;
     }
-
 }

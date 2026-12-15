@@ -2,7 +2,7 @@
   "name": "velliz/puko",
   "description": "PSR-4 MVC Framework for quick PHP application development",
   "license": "MIT",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "require": {
     "php": "^8.0",
     "ext-curl": "*",
