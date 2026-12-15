@@ -4,14 +4,23 @@
   "license": "MIT",
   "version": "1.4.1",
   "require": {
-    "php": ">=7.3|>=8.0",
-    "puko/framework": "^1.4.2",
-    "erusev/parsedown": "^1.7.4",
-    "vlucas/phpdotenv": "^5.4.1"
+    "php": "^8.0",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*",
+    "ext-session": "*",
+    "puko/framework": "^1.5.1",
+    "erusev/parsedown": "^1.8.0",
+    "vlucas/phpdotenv": "^5.6.1"
   },
   "require-dev": {
     "puko/console": "^0.4.0",
-    "phpunit/phpunit": "^9.3.11"
+    "phpunit/phpunit": "^9.6.21 || ^10.5 || ^11.5 || ^12.5"
+  },
+  "suggest": {
+    "ext-pdo_mysql": "To connect to the MySQL databases set in config/database.php",
+    "ext-memcached": "To cache responses with plugins\\CacheRequest"
   },
   "minimum-stability": "dev",
   "autoload": {

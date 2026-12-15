@@ -10,8 +10,11 @@ use pukoframework\config\Config;
  * @package plugins
  *
  * $data = CacheRequest::Key('stuff')->Get();
- * $data = CacheRequest::Key('stuff')->Set($data, $expired);
+ * $data = CacheRequest::Key('stuff')->Set($data, $expired);   //$expired in seconds, default CACHE_EXPIRED
  * $data = CacheRequest::Key('stuff')->Delete();
+ *
+ * Settings in config/app.php "cache" (CACHE_* in .env). When the cache is not active, or the
+ * memcached extension is not installed, every call returns false and the request goes on.
  */
 class CacheRequest
 {
@@ -26,14 +29,24 @@ class CacheRequest
     protected $data;
 
     /**
-     * @var null|object
+     * @var null|Memcached
      */
     protected $memcached = null;
 
     /**
      * @var bool
      */
-    protected $active = true;
+    protected $active = false;
+
+    /**
+     * @var int default lifetime in seconds
+     */
+    protected $expired = 100;
+
+    /**
+     * @var Memcached|null one connection shared by every key in the request
+     */
+    private static $connection = null;
 
     /**
      * CacheRequest constructor.
@@ -41,14 +54,22 @@ class CacheRequest
      */
     protected function __construct($key)
     {
-        $config = Config::Data('app')['cache'];
-        $this->active = ($config['active'] === 'true');
+        $config = Config::Data('app')['cache'] ?? [];
 
-        $this->key = $key;
+        $this->key = (string)$key;
+        $this->expired = (int)($config['expired'] ?? 100);
+        $this->active = filter_var($config['active'] ?? false, FILTER_VALIDATE_BOOLEAN)
+            && extension_loaded('memcached');
 
         if ($this->active) {
-            $this->memcached = new Memcached();
-            $this->memcached->addServer($config['host'], $config['port']);
+            if (self::$connection === null) {
+                self::$connection = new Memcached();
+                self::$connection->addServer(
+                    $config['host'] ?? '127.0.0.1',
+                    (int)($config['port'] ?? 11211)
+                );
+            }
+            $this->memcached = self::$connection;
         }
     }
 
@@ -63,20 +84,23 @@ class CacheRequest
 
     /**
      * @param $data
-     * @param $expired
-     * @return mixed
+     * @param int|null $expired seconds, null for the configured default
+     * @return mixed the stored data, false when not cached
      */
-    public function Set($data, $expired)
+    public function Set($data, $expired = null)
     {
         if (!$this->active) {
             return false;
         }
-        $this->memcached->set($this->key, $data, $expired);
-        return $this->memcached->get($this->key);
+        $expired = $expired === null ? $this->expired : (int)$expired;
+        if (!$this->memcached->set($this->key, $data, $expired)) {
+            return false;
+        }
+        return $data;
     }
 
     /**
-     * @return mixed
+     * @return mixed false when missing
      */
     public function Get()
     {
@@ -98,7 +122,15 @@ class CacheRequest
     }
 
     /**
-     * @return Memcached|object|null
+     * @return bool whether the cache is on and the memcached extension is loaded
+     */
+    public function IsActive()
+    {
+        return $this->active;
+    }
+
+    /**
+     * @return Memcached|null
      */
     public function getObject()
     {
