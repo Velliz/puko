@@ -1,5 +1,20 @@
 ## Changelog
 
+### 1.5.2 (15 Dec 2026)
+**Frontend libraries**
+* Bower keeps only jQuery ^3.7.1 and Bootstrap ^4.6.2: fixes the jQuery version conflict and the dead git dependencies. Run `npx bower install && npx bower prune` to update `assets/libraries`.
+* The master layout loads `bootstrap.bundle.min.js` (with Popper) and no longer loads the unused bootbox.
+
+**Minify**
+* `npm run minify` writes to `build/assets` instead of overwriting the sources in `assets`.
+* PTE template comments such as `<!--{!x}-->` are kept, and `assets/libraries` is not minified again.
+* gulp 5 with clean-css and terser, which also drops `console.*` and `debugger`; Babel is removed.
+* Build tools are devDependencies, bower included; Node.js 18 or newer.
+
+**Other**
+* Docker builds the frontend on Node 22 and runs `bower install` itself.
+* The readme lists PHP 8, `npm install` and `bower install`.
+
 ### 1.5.1 (15 Dec 2026)
 **Fixes**
 * Page titles no longer end with a stray full stop: `#Value title Welcome.` became `#Value title Welcome` on the home page.
