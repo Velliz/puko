@@ -2,7 +2,7 @@
 
 ### 1.5.2 (15 Dec 2026)
 **Frontend libraries**
-* Bower keeps only jQuery ^3.7.1 and Bootstrap ^4.6.2: fixes the jQuery version conflict and the dead git dependencies. Run `npx bower install && npx bower prune` to update `assets/libraries`.
+* Bower keeps only jQuery ^3.7.1 and Bootstrap ^4.6.2: fixes the jQuery version conflict and the dead git dependencies. To update an existing `assets/libraries`, run `npx bower prune && npx bower install`: prune first, or the old libraries block the jQuery upgrade.
 * The master layout loads `bootstrap.bundle.min.js` (with Popper) and no longer loads the unused bootbox.
 
 **Minify**
